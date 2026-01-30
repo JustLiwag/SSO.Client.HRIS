@@ -1,0 +1,29 @@
+﻿<h2>HRIS Dashboard</h2>
+
+<p>Employee No: @User.FindFirst("sub")?.Value</p>
+
+<h4>Claims</h4>
+<ul>
+@foreach (var claim in User.Claims)
+{
+    <li>@claim.Type = @claim.Value</li>
+}
+</ul>
+
+@if (User.Identity.IsAuthenticated)
+{
+    <form id="logoutForm"
+          asp-controller="Account"
+          asp-action="Logout"
+          method="post">
+        @Html.AntiForgeryToken()
+
+        <button type="button"
+                class="btn btn-outline-danger btn-sm px-4 rounded-pill"
+                data-bs-toggle="modal"
+                data-bs-target="#logoutModal">
+            <i class="bi bi-box-arrow-right me-2"></i> Logout
+        </button>
+    </form>
+
+}
